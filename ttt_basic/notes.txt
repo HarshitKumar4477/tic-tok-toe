@@ -1,0 +1,114 @@
+
+app.js
+// let boxes = document.getElementsByClassName("box");
+// let msg = document.getElementById("msg");
+// let turn = "X";
+// let moves = { X: [], 0: [] };
+// let gameOver = false;
+// let startGame = false;
+// let winPatterns = [
+//   [1, 2, 3],
+//   [4, 5, 6],
+//   [7, 8, 9],
+//   [1, 4, 7],
+//   [2, 5, 8],
+//   [3, 6, 9],
+//   [1, 5, 9],
+//   [3, 5, 7],
+// ];
+// // box filling
+// function clickBtn(e) {
+// //   if (gameOver);
+
+//   if (e.innerText == "" && startGame) {
+//     e.innerText = turn;
+
+//     moves[turn].push(parseInt(e.id));
+
+//     if (moves[turn].length >= 3) {
+//       if (checkWinner(turn)) {
+//         gameOver = true;
+//         return;
+//       }
+//     }
+
+//     turn = turn === "X" ? "0" : "X";
+//   }
+
+  
+// }
+
+// //logic
+
+// function checkWinner(player) {
+//   let playerMoves = moves[player];
+
+//   for (let pattern of winPatterns) {
+//     if (pattern.every((val) => playerMoves.includes(val))) {
+//       msg.innerText = `Winner is ${player}`
+//       return true;
+//     }
+//   }
+
+//   return false;
+// }
+
+// function resetGame() {
+//   for (const cell of boxes) {
+//     cell.innerText = "";
+//   }
+//   turn = "X";
+//   moves = { X: [], 0: [] };
+//   msg.innerText = "";
+//   gameOver = false;
+// }
+
+// function playGame() {
+//     startGame=true;
+// }
+
+
+style.css
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(25, 0, 0);
+}
+.boxList{
+    width: 500px;
+    height: 500px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 8%;
+    margin-left: 36%;
+}
+
+.box{
+    width: 150px;
+    height: 150px;
+    background-color: antiquewhite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: 600;
+    font-family: 'Times New Roman', Times, serif;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+
+.box:hover{
+    box-shadow: 0 0 12px black,
+                0 0 20px rgb(30, 25, 25),
+                0 0 30px rgb(39, 29, 29);
+    transform: scale(1.05);
+}

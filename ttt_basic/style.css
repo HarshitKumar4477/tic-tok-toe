@@ -1,0 +1,173 @@
+/* Reset default margins */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #1e3c72, #2a5298);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: #fff;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  font-size: 6rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  color: #fff;
+  margin: 20px 0;
+  letter-spacing: 2px;
+
+  /* gradient effect */
+  background: linear-gradient(180deg, #ff8a00, #e52e71);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* cool glowing shadow */
+  text-shadow: 0 0 8px rgba(229, 46, 113, 0.6), 
+               0 0 5px rgba(255, 138, 0, 0.6);
+
+    -webkit-text-stroke: #ef0a0a;
+    -webkit-text-stroke-width: 2px;
+}
+
+
+/* Game board grid */
+.boxList {
+  display: grid;
+  grid-template-columns: repeat(3, 110px);
+  grid-gap: 12px;
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+/* Each cell */
+.box {
+  width: 110px;
+  height: 110px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #2a5298;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+  background: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #00e6e6;
+}
+
+/* Winning cell animation */
+.winning-cell {
+  background: #4caf50 !important;
+  color: #fff !important;
+  animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px #4caf50; }
+  to { box-shadow: 0 0 25px #4caf50; }
+}
+
+/* Buttons container */
+.btns {
+  margin: 20px 0;
+  display: flex;
+  gap: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+.popOut{
+transform: scale(1.2);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+/* Status message */
+.status {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+}
+
+#msg {
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 5px #000;
+  letter-spacing: 2px;
+}
+
+/* Responsive adjustments */
+
+
+
+@media (max-width: 500px) {
+  .boxList {
+    grid-template-columns: repeat(3, 80px);
+    grid-gap: 8px;
+  }
+  .box {
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+  }
+
+  h1{
+    font-size: 3.75rem;
+  }
+  #msg{
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 746px) {
+  .boxList {
+    grid-template-columns: repeat(3, 100px);
+    grid-gap: 10px;
+  }
+  .box {
+    width: 90px;
+    height: 90px;
+    font-size: 2.5rem;
+  }
+
+  h1{
+    font-size: 4rem;
+  }
+  #msg{
+    font-size: 1.3rem;
+  }
+}

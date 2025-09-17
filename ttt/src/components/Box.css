@@ -1,0 +1,92 @@
+body {
+  background: #111;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.game-container {
+  text-align: center;
+}
+
+.title {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.message {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  transition: all 0.3s ease-in-out;
+}
+
+.boxList {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-gap: 12px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.box {
+  width: 100px;
+  height: 100px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  background: #222;
+  border: 2px solid #555;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.box:hover {
+  background: #333;
+  transform: scale(1.05);
+}
+
+.box:active {
+  transform: scale(0.9) rotate(5deg);
+}
+
+.winner {
+  background: limegreen !important;
+  color: black;
+  animation: glow 1s infinite alternate;
+}
+
+.controls button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #ff416c;
+  color: white;
+  transition: transform 0.3s;
+}
+
+.controls button:hover {
+  transform: scale(1.1);
+}
+
+.popUp{
+    transform: scale(1.2);
+}
+@keyframes glow {
+  from { box-shadow: 0 0 10px lime; }
+  to { box-shadow: 0 0 25px lime; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
